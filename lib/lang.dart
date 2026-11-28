@@ -1,0 +1,117 @@
+import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+/// Simple English / Bangla switch. English text is the key.
+class LangState extends ChangeNotifier {
+  LangState(this._prefs) {
+    bn = _prefs.getBool('lang_bn') ?? false;
+  }
+  final SharedPreferences _prefs;
+  static bool bn = false;
+
+  Future<void> setBangla(bool value) async {
+    bn = value;
+    await _prefs.setBool('lang_bn', value);
+    notifyListeners();
+  }
+}
+
+String t(String key) => LangState.bn ? (_bangla[key] ?? key) : key;
+
+const Map<String, String> _bangla = {
+  'Home': 'হোম',
+  'Shop': 'শপ',
+  'Cart': 'কার্ট',
+  'Messages': 'মেসেজ',
+  'Account': 'অ্যাকাউন্ট',
+  'Search for products...': 'পণ্য খুঁজুন...',
+  'Categories': 'ক্যাটাগরি',
+  'Flash Sale': 'ফ্ল্যাশ সেল',
+  'New Arrivals': 'নতুন পণ্য',
+  'Top Rated': 'টপ রেটেড',
+  'View All': 'সব দেখুন',
+  'Add to cart': 'কার্টে যোগ করুন',
+  'Select options': 'অপশন বাছাই করুন',
+  'Out of stock': 'স্টক শেষ',
+  'In stock': 'স্টকে আছে',
+  'Added to cart': 'কার্টে যোগ হয়েছে',
+  'Fast Delivery': 'দ্রুত ডেলিভারি',
+  'All Over Bangladesh': 'সারা বাংলাদেশে',
+  '24/7 Support': '২৪/৭ সাপোর্ট',
+  'Always Here': 'সবসময় পাশে',
+  'Shop Smart, Live Stylish': 'স্মার্ট কেনাকাটা, স্টাইলিশ জীবন',
+  'Shop Now': 'এখনই কিনুন',
+  'Sort': 'সর্ট',
+  'Newest': 'নতুন',
+  'Price: Low to High': 'দাম: কম থেকে বেশি',
+  'Price: High to Low': 'দাম: বেশি থেকে কম',
+  'Popularity': 'জনপ্রিয়',
+  'Rating': 'রেটিং',
+  'All': 'সব',
+  'No products found': 'কোনো পণ্য পাওয়া যায়নি',
+  'Retry': 'আবার চেষ্টা করুন',
+  'Description': 'বিবরণ',
+  'Quantity': 'পরিমাণ',
+  'ADD TO BAG': 'ব্যাগে যোগ করুন',
+  'Buy now': 'এখনই কিনুন',
+  'Please select all options': 'সব অপশন বাছাই করুন',
+  'OFF': 'ছাড়',
+  'Read more': 'আরও পড়ুন',
+  'Show less': 'কম দেখুন',
+  'Your cart is empty': 'আপনার কার্ট খালি',
+  'Start Shopping': 'কেনাকাটা শুরু করুন',
+  'Subtotal': 'সাবটোটাল',
+  'Shipping': 'শিপিং',
+  'Discount': 'ছাড়',
+  'Total': 'মোট',
+  'Calculated at checkout': 'চেকআউটে হিসাব হবে',
+  'Proceed to Checkout': 'চেকআউটে যান',
+  'Coupon code': 'কুপন কোড',
+  'Apply': 'প্রয়োগ',
+  'Checkout': 'চেকআউট',
+  'My Account': 'আমার অ্যাকাউন্ট',
+  'Sign in / Register': 'সাইন ইন / রেজিস্টার',
+  'My Orders': 'আমার অর্ডার',
+  'Track Order': 'অর্ডার ট্র্যাক',
+  'Become a Seller': 'সেলার হোন',
+  'Seller Dashboard': 'সেলার ড্যাশবোর্ড',
+  'Seller Login': 'সেলার লগইন',
+  'Seller Zone': 'সেলার জোন',
+  'Shopping': 'কেনাকাটা',
+  'Help & Info': 'সহায়তা ও তথ্য',
+  'Contact Us': 'যোগাযোগ',
+  'Call Us': 'কল করুন',
+  'WhatsApp': 'হোয়াটসঅ্যাপ',
+  'Language': 'ভাষা',
+  'Privacy Policy': 'প্রাইভেসি পলিসি',
+  'Terms & Conditions': 'শর্তাবলী',
+  'Page could not be loaded': 'পেজ লোড করা যায়নি',
+  'Reviews': 'রিভিউ',
+  'Open on website': 'ওয়েবসাইটে খুলুন',
+  'Free': 'ফ্রি',
+  'Chat with us': 'আমাদের সাথে চ্যাট',
+  'New chat': 'নতুন চ্যাট',
+  'Hi! I am your Fashion Adda assistant. Ask me about products, prices, delivery or your order.': 'হ্যালো! আমি Fashion Adda-র সহকারী। পণ্য, দাম, ডেলিভারি বা আপনার অর্ডার নিয়ে যেকোনো প্রশ্ন করুন।',
+  'Track my order': 'আমার অর্ডার ট্র্যাক করুন',
+  'Show new arrivals': 'নতুন পণ্য দেখান',
+  'Delivery & payment': 'ডেলিভারি ও পেমেন্ট',
+  'How to become a seller': 'কীভাবে সেলার হব',
+  'Type your question...': 'আপনার প্রশ্ন লিখুন...',
+  'Try again': 'আবার চেষ্টা করুন',
+  'Chat is not available right now': 'এই মুহূর্তে চ্যাট চালু নেই, WhatsApp বা কলে জানান',
+  'Marketplace': 'মার্কেটপ্লেস',
+  'My Wishlist': 'আমার উইশলিস্ট',
+  'Your wishlist is empty': 'আপনার উইশলিস্ট খালি',
+  'Wishlist': 'উইশলিস্ট',
+  'Recently Viewed': 'সম্প্রতি দেখেছেন',
+  'You May Also Like': 'আরও দেখুন',
+  'products': 'টি পণ্য',
+  'Copy link': 'লিংক কপি',
+  'Link copied': 'লিংক কপি হয়েছে',
+  'Add {x} more for free delivery': 'ফ্রি ডেলিভারির জন্য আরও {x} যোগ করুন',
+  'You get free delivery': 'আপনি ফ্রি ডেলিভারি পাচ্ছেন',
+  'Color': 'রঙ',
+  'Size': 'সাইজ',
+  'Select': 'বাছাই করুন',
+  'Could not load products. Check your internet connection.': 'পণ্য লোড করা যায়নি। ইন্টারনেট সংযোগ দেখুন।',
+};
